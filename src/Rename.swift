@@ -156,7 +156,8 @@ struct RenameSettings: View {
                             .foregroundStyle(updated == original ? .secondary : .primary)
                     }.help(conflicts[row.file] ?? updated)
                 }
-            }.border(Color(nsColor: .separatorColor).opacity(0.5))
+            }.clipShape(RoundedRectangle(cornerRadius: 10))
+                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Color.primary.opacity(0.1)))
             if case let .failure(error) = plan {
                 Text(error.localizedDescription).foregroundStyle(.secondary).font(.caption)
             } else if !conflicts.isEmpty {
@@ -170,6 +171,6 @@ struct RenameSettings: View {
                 Button("确认改名") { confirm(changes) }.buttonStyle(.borderedProminent)
                     .keyboardShortcut(.defaultAction).disabled(!canConfirm)
             }
-        }.padding(18).frame(width: 600, height: 440)
+        }.padding(20).frame(width: 600, height: 440)
     }
 }

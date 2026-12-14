@@ -32,13 +32,14 @@ func placeBeforeTarget<T>(_ source: T, target: T, in values: inout [T]) -> Bool 
 }
 
 struct ImageBatchSettings: View {
-    enum Mode { case resize, pdf }
+    enum Mode { case resize, pdf, stitch }
     let mode: Mode
     let cancel: () -> Void
-    let confirm: ([URL], Int, Double) -> Void
+    let confirm: ([URL], Int, Double, Bool) -> Void
     @State var files: [URL]
     @State private var scope = UUID()
     @State private var edge = "1600"
+    @State private var horizontal = false
     @State private var quality = 0.8
 
     var body: some View {
@@ -57,7 +58,13 @@ struct ImageBatchSettings: View {
                 Text("选择 64 至 12,000 像素。较小的图片保持原尺寸。").foregroundStyle(.secondary)
                 Spacer()
             } else {
-                Text("拖动左侧手柄调整页序。").foregroundStyle(.secondary)
+                if mode == .stitch {
+                    Picker("拼接方向", selection: $horizontal) {
+                        Text("纵向").tag(false)
+                        Text("横向").tag(true)
+                    }.pickerStyle(.segmented)
+                }
+                Text("拖动左侧手柄调整顺序。").foregroundStyle(.secondary)
                 ScrollView {
                     VStack(spacing: 4) {
                         ForEach(files, id: \.self) { file in
@@ -79,8 +86,8 @@ struct ImageBatchSettings: View {
                 Text("已选 \(files.count) 张图片").foregroundStyle(.secondary)
                 Spacer()
                 Button("取消", action: cancel).keyboardShortcut(.cancelAction)
-                Button(mode == .resize ? "生成 JPG" : "生成 PDF") {
-                    confirm(files, maxEdge ?? 1600, quality)
+                Button(mode == .resize ? "生成 JPG" : mode == .stitch ? "拼接为 PNG" : "生成 PDF") {
+                    confirm(files, maxEdge ?? 1600, quality, horizontal)
                 }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
                     .disabled(mode == .resize && !(64...12000).contains(maxEdge ?? 0))
             }

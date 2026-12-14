@@ -2,11 +2,17 @@
 
 给 macOS 访达和桌面右键菜单加上常用工具。右键空白处可以新建文档，选中文件后可以直接压缩、改名、转换图片，或移动到收藏的目录。
 
-**当前版本 3.2 · Apple 芯片**
+**当前版本 4.2.1 · Apple 芯片**
 
-[下载安装包](https://github.com/FallnAnge1/right-click-extension/releases/download/v3.2/RightClickExtension-3.2-AppleSilicon.zip) · [查看发布页](https://github.com/FallnAnge1/right-click-extension/releases/tag/v3.2)
+[下载安装包](https://github.com/FallnAnge1/right-click-extension/releases/download/v4.2.1/RightClickExtension-4.2.1-AppleSilicon.zip) · [查看发布页](https://github.com/FallnAnge1/right-click-extension/releases/tag/v4.2.1)
 
-## 界面截图
+## 在线更新
+
+在「设置 → 关于」中点击「检查更新」。检测到新版后，可直接下载并安装，也可以跳过该版本。启用自动检查后，打开设置时每天最多自动检查一次。安装前会校验更新包的 Ed25519 签名、版本和系统要求。
+
+从 3.2 升级请先下载新版 ZIP，退出旧版后替换「应用程序」里的同名应用。以后可在应用内更新。
+
+## 界面截图（3.2 版示例）
 
 ### 设置与两级菜单预览
 
@@ -34,12 +40,14 @@
 | 压缩与解压 | 自动压缩优先调用已运行的 MacZip，也可使用系统 ZIP。系统压缩和解压可自动选中生成的项目。其他压缩格式可交给默认应用打开。 |
 | 文件整理 | 复制、移动、剪切粘贴、按文件名建文件夹并移入原文件。支持撤销最近一次移动。 |
 | 文件信息 | 拷贝路径、带或不带扩展名的名称、含名称和修改日期的文件清单，也可查看所选项目的总大小。 |
-| 图片与标签 | 转换为 JPG、调整图片大小和画质、合成 PDF、批量追加访达标签。 |
-| 常用目录 | 从右键收藏文件夹，拖动调整顺序。收藏可用于打开目录、复制和移动。 |
+| 图片工具 | JPG、PNG、HEIC、WebP、TIFF 静态图片批量转换，保留原图。支持文字识别、缩放、拼接和图片转 PDF。 |
+| 隔空投送 | 发送选中项目、压缩后投送，或发送暂存区中的全部文件。 |
+| 菜单设置 | 在预览中拖动调整菜单顺序，按住 Option 再右键可临时展开更多操作。支持导入、导出配置。 |
+| 常用目录 | 从右键收藏文件夹，拖动调整顺序。复制、移动时可优先显示最近使用的 5 个目标目录。 |
 
 ## 安装
 
-1. [下载 ZIP 安装包](https://github.com/FallnAnge1/right-click-extension/releases/download/v3.2/RightClickExtension-3.2-AppleSilicon.zip)，解压后将「右键拓展.app」拖到「应用程序」。
+1. [下载 ZIP 安装包](https://github.com/FallnAnge1/right-click-extension/releases/download/v4.2.1/RightClickExtension-4.2.1-AppleSilicon.zip)，解压后将「右键拓展.app」拖到「应用程序」。
 2. 打开「右键拓展」，通过设置窗口左下角进入系统的访达扩展设置，启用「右键拓展」。
 3. 在桌面空白处右键，选择「新建文件 → TXT 文本」试用。
 
@@ -54,3 +62,5 @@ python3 build.py
 ```
 
 构建产物位于 `build/右键拓展.app`。
+
+仓库的 `webp/` 包含 Apple 芯片版 libwebp 1.6.0 静态库及许可文件。更新验证公钥位于 `UpdateKey.txt`。本地构建无需签名私钥，发布使用的私钥不随源码分发。
